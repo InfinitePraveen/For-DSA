@@ -1,136 +1,85 @@
 #include <bits/stdc++.h>
-#include <math.h>
-#include <string.h>
 using namespace std;
 
-int count(int n)
+void print()
 {
-    int cnt = 0;
-    while (n > 0)
-    {
-        cnt = cnt + 1;
-        n = n / 10;
-    }
-    return cnt;
+    cout << 1 << endl;
+    print();
 }
 
-int count1(int n)
+int cnt = 0;
+void print1()
 {
-    int cnt = 0;
-    while (n > 0)
-    {
-        int lastDigit = n % 10;
-        cnt = cnt + 1;
-        n = n / 10;
-    }
-    return cnt;
+    if (cnt == 3)
+        return;
+    cout << cnt << endl;
+    cnt++;
+    print1();
 }
 
-int count2(int n)
+int i = 1;
+void f(int n, string name)
 {
-    int cnt = (int)(log10(n) + 1);
-    return cnt;
+    // Print n times using recursion
+    if (i > n)
+        return;
+    cout << name << endl;
+    i++;
+    f(n, name);
 }
 
-int reverseOrder(int n)
+void j(int n)
 {
-    int revNum = 0;
-    while (n > 0)
-    {
-        int ld = n % 10;
-        revNum = (revNum * 10) + ld;
-        n = n / 10;
-    }
-    return revNum;
+    // Print 1 to n
+    if (i > n)
+        return;
+    cout << i << endl;
+    i++;
+    j(n);
 }
 
-int isPalindrome(int n)
+void k(int n)
 {
-    int revNum = 0;
-    int dup = n;
-    while (n > 0)
-    {
-        int ld = n % 10;
-        revNum = (revNum * 10) + ld;
-        n = n / 10;
-    }
-    if (dup == revNum)
-        cout << "true";
-    else
-        cout << "false";
+    // print in terms of N -> 1
+    if (n <= 0)
+        return;
+    cout << n << endl;
+    n--;
+    k(n);
 }
 
-void printDivisors(int n)
+void l(int n)
 {
-    for (int i = 1; i <= n; i++)
-    {
-        if (n % i == 0)
-        {
-            cout << i << ", ";
-        }
-    }
+    // print linearly from 1 to N
+    // (But by backtrack)
+    if (i > n)
+        return;
+    cout << i << endl;
+    i++;
+    l(n);
 }
 
-void printDivisiors1(int n)
-{ // Through sqrt rule
-    vector<int> ls;
-    // 6 * 6 <= 36
-    // 7 * 7 = 36 false
-    // O(sqrt(n))
-    for (int i = 1; i < -sqrt(n); i++)
-    {
-        if (n % i == 0)
-        {
-            ls.push_back(i);
-            if ((n / i) != i)
-            {
-                ls.push_back(n / i);
-            }
-        }
-    }
-    // O(no of factors * log(no of factors)) : n is the number of factors
-    sort(ls.begin(), ls.end());
-    // o(number of factors)
-    for (auto it : ls)
-        cout << it << " ";
-}
-
-void isPrime(int n)
+void m(int n)
 {
-    int cnt = 0;
-    for (int i = 1; i * i <= n; i++)
-    {
-        if (n % i = 0)
-        {
-            cnt++;
-            if ((n / i) != i)
-                cnt++;
-        }
-    }
-    if (cnt == 2)
-        cout << "true";
-    else
-        cout << "false";
-}
-
-int gcd(int a, int b)
-{
-    while (a > 0 && b > 0)
-    {
-        if (a > b)
-            a = a % b;
-        else
-            b = b % a;
-    }
-    if (a == 0)
-        return b;
-    return a;
+    // Print from n to 1
+    // but by backtracking
+    if (0 >= n)
+        return;
+    cout << n << endl;
+    n--;
+    m(n);
 }
 
 int main()
 {
-    int i;
-    cin >> i;
-    printDivisors(i);
+    // #ifndef ONLINE_JUDGE
+    //     freopen("input.txt", "r", stdin);
+    //     freopen("output.txt", "w", stdout);
+    // #endif
+
+    int num1;
+    cin >> num1;
+    m(num1);
+
     return 0;
 }
