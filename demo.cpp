@@ -72,6 +72,22 @@ void m(int n)
     m(n);
 }
 
+int sum(int n)
+{
+    // The sum of first n numbers.
+    if (n == 0)
+        return 0;
+    return n + sum(n - 1);
+}
+
+int fact(int n)
+{
+    // Factorial of n numbers
+    if (n == 0)
+        return 1;
+    return n * fact(n - 1);
+}
+
 // Error updated
 
 int main()
@@ -83,7 +99,7 @@ int main()
 
     int num1;
     cin >> num1;
-    m(num1);
+    cout << fact(num1);
 
     return 0;
 }
