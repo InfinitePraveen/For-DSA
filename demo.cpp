@@ -88,6 +88,15 @@ int fact(int n)
     return n * fact(n - 1);
 }
 
+void sp(int i, int arr[], int n)
+{
+    // Swapping the array
+    if (i >= n / 2)
+        return;
+    swap(arr[i], arr[n - i - 1]);
+    sp(i + 1, arr, n);
+}
+
 // Error updated
 
 int main()
@@ -96,10 +105,14 @@ int main()
     //     freopen("input.txt", "r", stdin);
     //     freopen("output.txt", "w", stdout);
     // #endif
-
     int num1;
     cin >> num1;
-    cout << fact(num1);
+    int arr[num1];
+    for (int i = 0; i < num1; i++)
+        cin >> arr[i];
+    sp(0, arr, num1);
+    for (int i = 0; i < num1; i++)
+        cout << arr[i] << " ";
 
     return 0;
 }
