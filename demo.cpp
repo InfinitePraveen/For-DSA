@@ -123,7 +123,10 @@ int main()
     //     freopen("input.txt", "r", stdin);
     //     freopen("output.txt", "w", stdout);
     // #endif
-    string s = "MADAM";
-    cout << ispallindrome(0, s);
+    string s = "MADMM";
+    if (ispallindrome(0, s) == true)
+        cout << "True";
+    else
+        cout << "False";
     return 0;
 }
