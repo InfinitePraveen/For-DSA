@@ -97,7 +97,25 @@ void sp(int i, int arr[], int n)
     sp(i + 1, arr, n);
 }
 
-// Error updated
+// void ispallindrome(int i, int arr[], int n){
+//     // Check if a string is pallindrome
+//     // A string on reversal reads the same
+//     // The introcuction of a pallindrome is
+//     // If  anyone write somethind it will be same as both side.
+//     // Like If i write "MADAAM" it will be same from both side by left to right
+//     if(i >= n/2) return;
+//     swap(arr[i], arr[n-i-i]);
+//     ispallindrome(i+1, arr[], n);
+// }
+
+bool ispallindrome(int i, string &s)
+{
+    if (i >= s.size() / 2)
+        return true;
+    if (s[i] != s[s.size() - i - 1])
+        return false;
+    return ispallindrome(i + 1, s);
+}
 
 int main()
 {
@@ -105,14 +123,7 @@ int main()
     //     freopen("input.txt", "r", stdin);
     //     freopen("output.txt", "w", stdout);
     // #endif
-    int num1;
-    cin >> num1;
-    int arr[num1];
-    for (int i = 0; i < num1; i++)
-        cin >> arr[i];
-    sp(0, arr, num1);
-    for (int i = 0; i < num1; i++)
-        cout << arr[i] << " ";
-
+    string s = "MADAM";
+    cout << ispallindrome(0, s);
     return 0;
 }
