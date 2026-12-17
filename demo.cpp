@@ -117,16 +117,28 @@ bool ispallindrome(int i, string &s)
     return ispallindrome(i + 1, s);
 }
 
+int fibonacci(int n)
+{
+    if (n <= 1)
+        return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+// void fibonacci(int n, int f1, int f2)
+// {
+//     if (int i = 0; i >= n)
+//         return;
+//     else
+//         cout << f1 + f2;
+//     fibonacci(n);
+// }
+
 int main()
 {
     // #ifndef ONLINE_JUDGE
     //     freopen("input.txt", "r", stdin);
     //     freopen("output.txt", "w", stdout);
     // #endif
-    string s = "MADMM";
-    if (ispallindrome(0, s) == true)
-        cout << "True";
-    else
-        cout << "False";
+    cout << fibonacci(11);
     return 0;
 }
