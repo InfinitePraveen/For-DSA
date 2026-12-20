@@ -124,6 +124,15 @@ int fibonacci(int n)
     return fibonacci(n - 1) + fibonacci(n - 2);
 }
 
+int fibonacci_new(int n)
+{
+    if (n <= 1)
+        return n;
+    int last = fibonacci_new(n - 1);
+    int slast = fibonacci_new(n - 2);
+    return last + slast;
+}
+
 // void fibonacci(int n, int f1, int f2)
 // {
 //     if (int i = 0; i >= n)
